@@ -1,48 +1,252 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+// ============================================================
+// auth.js — Autenticação partilhada
+// Chongoene Computer Training Center
+// ============================================================
+
+import { auth, db } from "./firebase.js";
 
 import {
-    getAuth,
-    signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-const firebaseConfig = {
-    apiKey: "AIzaSyD9qLjl9yERrotNBT9SBIMEvOO-cujeRzY",
-    authDomain: "chongoene-training-center.firebaseapp.com",
-    projectId: "chongoene-training-center",
-    storageBucket: "chongoene-training-center.firebasestorage.app",
-    messagingSenderId: "525548593258",
-    appId: "1:525548593258:web:e1cbe8a82a28902894ea13"
-};
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 
-window.login = async function () {
+// ============================================================
+// LOGIN ADMIN
+// ============================================================
 
-    const email =
-        document.getElementById("email").value;
+async function loginAdmin() {
 
-    const senha =
-        document.getElementById("senha").value;
+    const email = document.getElementById("email")?.value.trim();
+    const senha = document.getElementById("senha")?.value.trim();
+    const msg = document.getElementById("mensagem");
+
+    if (!email || !senha) {
+        mostrarMsg(msg, "Preencha todos os campos.", "erro");
+        return;
+    }
+
+    mostrarMsg(msg, "A verificar credenciais...", "");
 
     try {
 
-        await signInWithEmailAndPassword(
+        const userCred = await signInWithEmailAndPassword(
             auth,
             email,
             senha
         );
 
-        alert("Login realizado com sucesso!");
+        const user = userCred.user;
 
-        window.location.href = "admin.html";
+        // Verificar se existe na coleção admins
+        const adminRef = doc(db, "admins", user.uid);
+        const adminSnap = await getDoc(adminRef);
 
-    } catch (error) {
+        if (!adminSnap.exists()) {
 
-        alert("Email ou senha incorretos");
+            await signOut(auth);
 
-        console.log(error);
+            mostrarMsg(
+                msg,
+                "Acesso negado. Este utilizador não é administrador.",
+                "erro"
+            );
+
+            return;
+        }
+
+        mostrarMsg(
+            msg,
+            "Login efectuado com sucesso!",
+            "sucesso"
+        );
+
+        setTimeout(() => {
+
+            window.location.href = "admin.html";
+
+        }, 1000);
+
+    }
+    catch (err) {
+
+        console.error(err);
+
+        mostrarMsg(
+            msg,
+            traduzirErroAuth(err.code),
+            "erro"
+        );
 
     }
 
 }
+
+
+// ============================================================
+// VERIFICAR ADMIN
+// ============================================================
+
+function verificarAdmin(callback) {
+
+    onAuthStateChanged(auth, async (user) => {
+
+        if (!user) {
+
+            window.location.href = "login.html";
+            return;
+
+        }
+
+        try {
+
+            const adminRef = doc(db, "admins", user.uid);
+
+            const adminSnap = await getDoc(adminRef);
+
+            if (!adminSnap.exists()) {
+
+                await signOut(auth);
+
+                window.location.href = "login.html";
+
+                return;
+
+            }
+
+            callback(user, adminSnap.data());
+
+        }
+
+        catch (err) {
+
+            console.error(err);
+
+            window.location.href = "login.html";
+
+        }
+
+    });
+
+}
+
+
+// ============================================================
+// LOGOUT
+// ============================================================
+
+async function logout() {
+
+    try {
+
+        await signOut(auth);
+
+        window.location.href = "login.html";
+
+    }
+    catch (err) {
+
+        console.error(err);
+
+    }
+
+}
+
+
+// ============================================================
+// TRADUÇÃO DOS ERROS
+// ============================================================
+
+function traduzirErroAuth(code) {
+
+    const erros = {
+
+        "auth/user-not-found":
+            "Utilizador não encontrado.",
+
+        "auth/wrong-password":
+            "Senha incorreta.",
+
+        "auth/invalid-email":
+            "Email inválido.",
+
+        "auth/invalid-credential":
+            "Email ou senha incorretos.",
+
+        "auth/too-many-requests":
+            "Muitas tentativas. Aguarde alguns minutos.",
+
+        "auth/network-request-failed":
+            "Sem ligação à Internet.",
+
+        "auth/user-disabled":
+            "Esta conta foi desativada."
+
+    };
+
+    return erros[code] || "Ocorreu um erro ao iniciar sessão.";
+
+}
+
+
+// ============================================================
+// MOSTRAR MENSAGENS
+// ============================================================
+
+function mostrarMsg(el, texto, tipo) {
+
+    if (!el) return;
+
+    el.textContent = texto;
+    el.className = "mensagem-auth " + tipo;
+    el.style.display = texto ? "block" : "none";
+
+}
+
+
+// ============================================================
+// ENTER PARA FAZER LOGIN
+// ============================================================
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const senha = document.getElementById("senha");
+
+    senha?.addEventListener("keydown", (e) => {
+
+        if (e.key === "Enter") {
+
+            loginAdmin();
+
+        }
+
+    });
+
+});
+
+
+// ============================================================
+// DISPONIBILIZAR FUNÇÕES GLOBALMENTE
+// ============================================================
+
+window.loginAdmin = loginAdmin;
+window.logout = logout;
+
+
+// ============================================================
+// EXPORTAR (caso outros ficheiros precisem)
+// ============================================================
+
+export {
+    loginAdmin,
+    logout,
+    verificarAdmin,
+    mostrarMsg,
+    traduzirErroAuth
+};

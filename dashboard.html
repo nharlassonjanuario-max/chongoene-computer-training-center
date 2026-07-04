@@ -1,80 +1,143 @@
 <!DOCTYPE html>
 <html lang="pt">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Chongoene CTC</title>
+    <title>Área do Aluno | Chongoene Computer Training Center</title>
 
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+<body class="dashboard-page">
 
-<body>
-
-<div class="container">
-
-    <div class="sidebar">
-
-        <div class="logo-admin">
-            <img src="image/logotipo.png" alt="Logo">
-            <h2>Chongoene</h2>
-            <p>Computer Training Center</p>
+    <!-- TOPO -->
+    <header class="dashboard-topbar">
+        <div class="topbar-left">
+            <img src="image/logotipo.png" alt="Logotipo">
+            <div>
+                <h1>Chongoene Computer Training Center</h1>
+                <p>Área do Aluno</p>
+            </div>
         </div>
 
-        <a href="dashboard.html">📊 Dashboard</a>
-        <a href="admin.html">📝 Inscrições</a>
-
-    </div>
-
-    <div class="main">
-
-        <div class="header">
-            <h1>Dashboard</h1>
-
-            <button onclick="logout()" class="btn-logout">
-                Sair
-            </button>
+        <div class="topbar-right">
+            <a href="index.html" class="topbar-link">Início</a>
+            <a href="login-aluno.html" class="topbar-link">Login</a>
+            <button onclick="logout()" class="btn-sair">Terminar Sessão</button>
         </div>
+    </header>
 
-        <div class="cards">
+    <!-- CONTEÚDO -->
+    <main class="dashboard-layout">
 
-            <div class="card blue">
-                <h3>Total</h3>
-                <span id="total">0</span>
+        <!-- MENU LATERAL -->
+        <aside class="dashboard-sidebar">
+            <h2>Menu do Aluno</h2>
+
+            <a href="#dados" class="sidebar-link active">Dados do Aluno</a>
+            <a href="#inscricao" class="sidebar-link">Minha Inscrição</a>
+            <a href="#pagamento" class="sidebar-link">Pagamento</a>
+            <a href="#estado" class="sidebar-link">Estado</a>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <section class="dashboard-content">
+
+            <div class="dashboard-header-card">
+                <h2>Área do Aluno</h2>
+                <p>Acompanhe a sua inscrição, os seus dados e o estado do pagamento.</p>
             </div>
 
-            <div class="card green">
-                <h3>Confirmados</h3>
-                <span id="confirmados">0</span>
+            <!-- DADOS -->
+            <div class="dashboard-card" id="dados">
+                <h3>Dados do Aluno</h3>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span>Nome</span>
+                        <strong id="alunoNome">Carregando...</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Email</span>
+                        <strong id="alunoEmail">Carregando...</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Telefone</span>
+                        <strong id="alunoTelefone">Carregando...</strong>
+                    </div>
+                </div>
             </div>
 
-            <div class="card orange">
-                <h3>Pendentes</h3>
-                <span id="pendentes">0</span>
+            <!-- INSCRIÇÃO -->
+            <div class="dashboard-card" id="inscricao">
+                <h3>Minha Inscrição</h3>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span>Curso</span>
+                        <strong id="alunoCurso">Sem inscrição</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Nível</span>
+                        <strong id="alunoNivel">-</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Pagamento</span>
+                        <strong id="alunoMetodo">-</strong>
+                    </div>
+                </div>
             </div>
 
-            <div class="card purple">
-                <h3>Cursos</h3>
-                <span id="cursos">5</span>
+            <!-- ESTADO -->
+            <div class="dashboard-card" id="estado">
+                <h3>Estado da Inscrição</h3>
+
+                <div class="status-box">
+                    <span class="status-label">Estado actual:</span>
+                    <span id="alunoStatus" class="status-badge pendente">Pendente</span>
+                </div>
+
+                <p class="status-text">
+                    Assim que o administrador confirmar o seu pagamento, o estado da inscrição será actualizado aqui.
+                </p>
             </div>
 
-        </div>
+            <!-- PAGAMENTO -->
+            <div class="dashboard-card" id="pagamento">
+                <h3>Informações de Pagamento</h3>
 
-        <div class="grafico-box">
+                <div class="payment-box">
+                    <p><strong>Método:</strong> E-Mola</p>
+                    <p><strong>Número:</strong> 870569900</p>
+                    <p>
+                        Depois de efectuar o pagamento, envie o comprovativo pelo WhatsApp do centro.
+                    </p>
 
-            <h2>Inscrições por Curso</h2>
+                    <a
+                        href="https://wa.me/258870569900"
+                        target="_blank"
+                        class="btn-whatsapp"
+                    >
+                        Enviar Comprovativo
+                    </a>
+                </div>
+            </div>
 
-            <canvas id="graficoCursos"></canvas>
+        </section>
+    </main>
 
-        </div>
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <p>Chongoene Computer Training Center</p>
+        <p>Reprografia Gigabyte, ao pé da Paragem do Chibuto</p>
+        <p>WhatsApp: 870569900</p>
+        <p>© 2026 Todos os direitos reservados</p>
+    </footer>
 
-    </div>
-
-</div>
-
-<script type="module" src="js/dashboard.js"></script>
-
+    <script type="module" src="js/dashboard-aluno.js"></script>
 </body>
 </html>

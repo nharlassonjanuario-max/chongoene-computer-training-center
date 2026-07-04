@@ -1,92 +1,551 @@
 <!DOCTYPE html>
 <html lang="pt">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Administrativo</title>
-
-    <link rel="stylesheet" href="css/admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin | Chongoene Computer Training Center</title>
+  <link rel="stylesheet" href="css/admin.css">
 </head>
-
 <body>
 
-<div class="container">
+  <!-- TOPBAR MOBILE -->
+  <header class="topbar">
+    <button class="btn-menu" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-logo">
+      <img src="image/logotipo.png" alt="Logo">
+      <span>Admin CCTC</span>
+    </div>
+    <span style="color:#fca5a5;font-size:12px;font-weight:700;">Admin</span>
+  </header>
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay" onclick="fecharSidebar()"></div>
 
-    <aside class="sidebar">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="image/logotipo.png" alt="Logo">
+      <span>Chongoene Computer<br>Training Center</span>
+    </div>
 
-        <div class="logo-admin">
-            <img src="image/logotipo.png" alt="Logotipo">
-            <h2>Chongoene</h2>
-            <p>Computer Training Center</p>
+    <div class="admin-badge">
+      <span> Painel de Administração</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Gestão</div>
+
+      <a class="nav-item ativo" onclick="irPara(event,'dashboard')">
+        <span class="icone"></span> Dashboard
+      </a>
+      <a class="nav-item" onclick="irPara(event, 'alunos')">
+        <span class="icone"></span> Alunos
+      </a>
+      <a class="nav-item" onclick="irPara(event, 'inscricoes')">
+        <span class="icone"></span> Inscrições
+      </a>
+      <a class="nav-item" onclick="irPara(event, 'pagamentos')">
+        <span class="icone"></span> Pagamentos
+      </a>
+      <a class="nav-item" onclick="irPara(event, 'cursos')">
+        <span class="icone"></span> Cursos
+      </a>
+
+      <div class="nav-section-label">Sistema</div>
+
+      <a class="nav-item" onclick="irPara(event, 'mensagens')">
+        <span class="icone"></span> Mensagens
+      </a>
+      <a class="nav-item" onclick="irPara(event, 'relatorios')">
+        <span class="icone"></span> Relatórios
+      </a>
+      <a class="nav-item" onclick="irPara(event, 'configuracoes')">
+        <span class="icone"></span> Configurações
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-sair" onclick="sair()">
+        <span></span> Sair
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main class="conteudo">
+
+    <!-- ======== DASHBOARD ======== -->
+    <section class="pagina ativa" id="pg-dashboard">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Visão geral do Chongoene Computer Training Center.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card verde">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="total-alunos">—</div>
+          <div class="stat-label">Alunos Activos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="total-recebido">—</div>
+          <div class="stat-label">Recebido (Mês)</div>
+        </div>
+        <div class="stat-card amarelo">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="total-pendente">—</div>
+          <div class="stat-label">Pagamentos Pendentes</div>
+        </div>
+        <div class="stat-card vermelho">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="total-inscricoes">—</div>
+          <div class="stat-label">Novas Inscrições</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div class="secao">
+          <div class="secao-header"><h2>Últimas Inscrições</h2></div>
+          <div class="secao-corpo">
+            <div id="ultimas-inscricoes">
+              <p style="color:#9ca3af;font-size:13px;text-align:center;padding:20px;">Nenhuma inscrição ainda.</p>
+            </div>
+          </div>
         </div>
 
-        <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="admin.html">Inscrições</a>
-            <a href="#" onclick="logout()">Sair</a>
-        </nav>
-
-    </aside>
-
-    <main class="main">
-
-        <div class="header">
-            <h1>Painel Administrativo</h1>
-
-            <button class="btn-logout" onclick="logout()">
-                Sair
-            </button>
+        <div class="secao">
+          <div class="secao-header"><h2>Pagamentos Recentes</h2></div>
+          <div class="secao-corpo">
+            <div id="pagamentos-recentes">
+              <p style="color:#9ca3af;font-size:13px;text-align:center;padding:20px;">Nenhum pagamento registado.</p>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div class="cards">
-
-            <div class="card blue">
-                <h3>Total</h3>
-                <span id="total">0</span>
-            </div>
-
-            <div class="card green">
-                <h3>Confirmados</h3>
-                <span id="confirmados">0</span>
-            </div>
-
-            <div class="card orange">
-                <h3>Pendentes</h3>
-                <span id="pendentes">0</span>
-            </div>
-
+      <div class="secao">
+        <div class="secao-header">
+          <h2>Alunos por Curso</h2>
         </div>
+        <div class="secao-corpo">
+          <div id="grafico-cursos" style="display:flex;gap:12px;flex-wrap:wrap;">
+            <!-- populado pelo JS -->
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="table-container">
+    <!-- ======== ALUNOS ======== -->
+    <section class="pagina" id="pg-alunos">
+      <div class="page-header">
+        <h1>Alunos</h1>
+        <p>Gerir todos os alunos inscritos.</p>
+      </div>
 
+      <div class="secao">
+        <div class="secao-header">
+          <h2>Lista de Alunos</h2>
+          <button class="btn-verde" onclick="abrirModalAluno()">+ Novo Aluno</button>
+        </div>
+        <div class="secao-corpo">
+          <div class="barra-busca">
+            <input type="text" id="busca-aluno" placeholder=" Buscar por nome, email ou telefone..." oninput="filtrarAlunos()">
+          </div>
+          <div class="tabela-wrap">
             <table>
-
-                <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>Telefone</th>
-                        <th>Curso</th>
-                        <th>Nível</th>
-                        <th>Pagamento</th>
-                        <th>Status</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-
-                <tbody id="lista">
-
-                </tbody>
-
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nome</th>
+                  <th>Telefone</th>
+                  <th>Curso</th>
+                  <th>Estado</th>
+                  <th>Inscrito em</th>
+                  <th>Acções</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-alunos">
+                <tr>
+                  <td colspan="7" style="text-align:center;color:#9ca3af;padding:40px;">
+                    Nenhum aluno registado.
+                  </td>
+                </tr>
+              </tbody>
             </table>
-
+          </div>
         </div>
+      </div>
+    </section>
 
-    </main>
+    <!-- ======== INSCRIÇÕES ======== -->
+    <section class="pagina" id="pg-inscricoes">
+      <div class="page-header">
+        <h1>Inscrições</h1>
+        <p>Gerir inscrições e aprovar novos alunos.</p>
+      </div>
 
-</div>
+      <div class="secao">
+        <div class="secao-header">
+          <h2>Pedidos de Inscrição</h2>
+          <button class="btn-verde" onclick="abrirModalInscricao()">+ Registar Inscrição</button>
+        </div>
+        <div class="secao-corpo">
+          <div class="tabela-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Curso</th>
+                  <th>Turma</th>
+                  <th>Data Início</th>
+                  <th>Estado</th>
+                  <th>Acções</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-inscricoes">
+                <tr>
+                  <td colspan="6" style="text-align:center;color:#9ca3af;padding:40px;">
+                    Nenhuma inscrição registada.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script type="module" src="js/admin.js"></script>
+    <!-- ======== PAGAMENTOS ======== -->
+    <section class="pagina" id="pg-pagamentos">
+      <div class="page-header">
+        <h1>Pagamentos</h1>
+        <p>Registar e gerir pagamentos dos alunos.</p>
+      </div>
 
+      <div class="secao">
+        <div class="secao-header">
+          <h2>Registar Pagamento</h2>
+        </div>
+        <div class="secao-corpo">
+          <div class="form-grid">
+            <div class="form-grupo">
+              <label>Aluno</label>
+              <select id="pag-aluno">
+                <option value="">Seleccionar aluno...</option>
+              </select>
+            </div>
+            <div class="form-grupo">
+              <label>Mês de Referência</label>
+              <input type="month" id="pag-mes">
+            </div>
+            <div class="form-grupo">
+              <label>Valor (MT)</label>
+              <input type="number" id="pag-valor" placeholder="800" value="800">
+            </div>
+            <div class="form-grupo">
+              <label>Método de Pagamento</label>
+              <select id="pag-metodo">
+                <option>E-Mola</option>
+                <option>M-Pesa</option>
+                <option>Dinheiro</option>
+                <option>Transferência Bancária</option>
+              </select>
+            </div>
+            <div class="form-grupo full">
+              <label>Observações</label>
+              <input type="text" id="pag-obs" placeholder="Comprovativo recebido, etc.">
+            </div>
+          </div>
+          <button class="btn-verde" style="margin-top:16px;" onclick="registarPagamento()">
+            Confirmar Pagamento
+          </button>
+          <div id="msg-pag" style="margin-top:10px;font-size:13px;display:none;"></div>
+        </div>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header">
+          <h2>Histórico de Pagamentos</h2>
+          <div style="display:flex;gap:8px;">
+            <input type="month" id="filtro-mes-pag" onchange="filtrarPagamentos()" style="padding:6px 10px;border:1.5px solid #e5e7eb;border-radius:6px;font-size:13px;">
+          </div>
+        </div>
+        <div class="secao-corpo">
+          <div class="tabela-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Mês</th>
+                  <th>Valor</th>
+                  <th>Método</th>
+                  <th>Data Registo</th>
+                  <th>Acções</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-pagamentos">
+                <tr>
+                  <td colspan="6" style="text-align:center;color:#9ca3af;padding:40px;">
+                    Nenhum pagamento registado.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== CURSOS ======== -->
+    <section class="pagina" id="pg-cursos">
+      <div class="page-header">
+        <h1>Cursos</h1>
+        <p>Gerir cursos disponíveis no CCTC.</p>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header">
+          <h2>Cursos Disponíveis</h2>
+          <button class="btn-verde" onclick="abrirModalCurso()">+ Novo Curso</button>
+        </div>
+        <div class="secao-corpo">
+          <div id="lista-cursos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+            <!-- populado pelo JS -->
+            <div style="padding:20px;border:1.5px dashed #d1d5db;border-radius:10px;text-align:center;color:#9ca3af;">
+              <div style="font-size:36px;margin-bottom:8px;"></div>
+              <p style="font-size:13px;">Nenhum curso cadastrado.<br>Clique em "+ Novo Curso" para adicionar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== MENSAGENS ======== -->
+    <section class="pagina" id="pg-mensagens">
+      <div class="page-header">
+        <h1>Mensagens</h1>
+        <p>Enviar notificações e avisos aos alunos.</p>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header"><h2>Enviar Notificação</h2></div>
+        <div class="secao-corpo">
+          <div class="form-grid">
+            <div class="form-grupo">
+              <label>Destinatário</label>
+              <select id="msg-dest">
+                <option value="todos">Todos os alunos</option>
+                <option value="curso">Por curso</option>
+                <option value="individual">Aluno específico</option>
+              </select>
+            </div>
+            <div class="form-grupo">
+              <label>Tipo</label>
+              <select id="msg-tipo">
+                <option value="info">Informação</option>
+                <option value="aviso">Aviso</option>
+                <option value="pagamento">Pagamento</option>
+                <option value="urgente">Urgente</option>
+              </select>
+            </div>
+            <div class="form-grupo full">
+              <label>Título</label>
+              <input type="text" id="msg-titulo" placeholder="Título da mensagem">
+            </div>
+            <div class="form-grupo full">
+              <label>Mensagem</label>
+              <textarea id="msg-corpo" rows="4" placeholder="Escreva a mensagem aqui..."></textarea>
+            </div>
+          </div>
+          <button class="btn-verde" style="margin-top:16px;" onclick="enviarMensagem()">
+            Enviar Notificação
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== RELATÓRIOS ======== -->
+    <section class="pagina" id="pg-relatorios">
+      <div class="page-header">
+        <h1>Relatórios</h1>
+        <p>Relatórios financeiros e de desempenho.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card verde">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="rel-total">0 MT</div>
+          <div class="stat-label">Total Arrecadado</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="rel-mes">0 MT</div>
+          <div class="stat-label">Este Mês</div>
+        </div>
+        <div class="stat-card amarelo">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="rel-pendente">0 MT</div>
+          <div class="stat-label">Em Falta</div>
+        </div>
+        <div class="stat-card laranja">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="rel-taxa">0%</div>
+          <div class="stat-label">Taxa de Pagamento</div>
+        </div>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header">
+          <h2>Exportar Relatório</h2>
+        </div>
+        <div class="secao-corpo" style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-verde" onclick="exportarCSV()">Exportar Alunos (CSV)</button>
+          <button class="btn-azul" onclick="exportarPagamentos()">Exportar Pagamentos (CSV)</button>
+          <button class="btn-vermelho" onclick="window.print()">Imprimir Relatório</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== CONFIGURAÇÕES ======== -->
+    <section class="pagina" id="pg-configuracoes">
+      <div class="page-header">
+        <h1> Configurações</h1>
+        <p>Configurações gerais do sistema.</p>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header"><h2>Dados do Centro</h2></div>
+        <div class="secao-corpo">
+          <div class="form-grid">
+            <div class="form-grupo">
+              <label>Nome do Centro</label>
+              <input type="text" value="Chongoene Computer Training Center">
+            </div>
+            <div class="form-grupo">
+              <label>Telefone / WhatsApp</label>
+              <input type="text" value="870569900">
+            </div>
+            <div class="form-grupo full">
+              <label>Morada</label>
+              <input type="text" value="Reprografia Gigabyte, ao pé da Paragem do Chibuto">
+            </div>
+            <div class="form-grupo">
+              <label>Mensalidade Padrão (MT)</label>
+              <input type="number" value="800">
+            </div>
+            <div class="form-grupo">
+              <label>Número E-Mola</label>
+              <input type="text" value="870569900">
+            </div>
+          </div>
+          <button class="btn-verde" style="margin-top:16px;">Guardar Configurações</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL NOVO ALUNO -->
+  <div class="modal-overlay" id="modal-aluno">
+    <div class="modal">
+      <h2>Registar Novo Aluno</h2>
+      <div class="form-grid">
+        <div class="form-grupo full">
+          <label>Nome Completo *</label>
+          <input type="text" id="a-nome" placeholder="Nome completo do aluno">
+        </div>
+        <div class="form-grupo">
+          <label>Email</label>
+          <input type="email" id="a-email" placeholder="email@exemplo.com">
+        </div>
+        <div class="form-grupo">
+         <label>Senha Inicial *</label>
+          <input
+            type="password"
+            id="a-senha"
+            placeholder="Mínimo 6 caracteres">
+        </div>
+        <div class="form-grupo">
+          <label>Telefone *</label>
+          <input type="text" id="a-telefone" placeholder="8X XXX XXXX">
+        </div>
+        <div class="form-grupo">
+          <label>Curso</label>
+        <select id="a-curso">
+            <option value="">Seleccionar...</option>
+            <option>Programação Web</option>
+            <option>Informática Básica</option>
+            <option>Informática Avançada</option>
+            <option>Excel para Funcionários</option>
+            <option>Inglês</option>
+        </select>
+        </div>
+        <div class="form-grupo">
+          <label>Turma</label>
+          <select id="a-turma">
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Noite</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-vermelho" onclick="fecharModal('modal-aluno')">Cancelar</button>
+        <button class="btn-verde" onclick="salvarAluno()">Registar Aluno</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('aberta');
+      document.getElementById('overlay').classList.toggle('ativo');
+    }
+    function fecharSidebar() {
+      document.getElementById('sidebar').classList.remove('aberta');
+      document.getElementById('overlay').classList.remove('ativo');
+    }
+function irPara(event, pagina) {
+
+  document.querySelectorAll('.pagina').forEach(p => {
+    p.classList.remove('ativa');
+  });
+
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.remove('ativo');
+  });
+
+  const paginaSelecionada = document.getElementById('pg-' + pagina);
+
+  if (paginaSelecionada) {
+    paginaSelecionada.classList.add('ativa');
+  }
+
+  if (event && event.currentTarget) {
+    event.currentTarget.classList.add('ativo');
+  }
+
+  fecharSidebar();
+  window.scrollTo(0, 0);
+
+}
+    function abrirModalAluno() {
+      document.getElementById('modal-aluno').classList.add('ativo');
+    }
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove('ativo');
+    }
+    function sair() {
+    window.location.href = "login.html";
+}
+window.toggleSidebar = toggleSidebar;
+window.fecharSidebar = fecharSidebar;
+window.irPara = irPara;
+window.abrirModalAluno = abrirModalAluno;
+window.fecharModal = fecharModal;
+window.sair = sair;
+  
+  </script>
 </body>
 </html>

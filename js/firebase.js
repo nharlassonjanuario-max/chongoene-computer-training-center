@@ -1,63 +1,35 @@
-// Firebase App
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+// ============================================================
+// firebase.js — Configuração e inicialização do Firebase
+// Chongoene Computer Training Center
+// ============================================================
 
-// Authentication
-import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getStorage } from"https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
-// Firestore
-import {
-    getFirestore,
-    collection,
-    addDoc,
-    getDocs,
-    updateDoc,
-    deleteDoc,
-    doc,
-    getDoc,
-    setDoc
-} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
-
-// Configuração Firebase
 const firebaseConfig = {
-    apiKey: "AIzaSyD9qLjl9yERrotNBT9SBIMEvOO-cujeRzY",
-    authDomain: "chongoene-training-center.firebaseapp.com",
-    projectId: "chongoene-training-center",
-    storageBucket: "chongoene-training-center.firebasestorage.app",
-    messagingSenderId: "525548593258",
-    appId: "1:525548593258:web:e1cbe8a82a28902894ea13",
-    measurementId: "G-QXYST1QV6Y"
+  apiKey: "AIzaSyBy6GQ4W1UKs_P2PT3-vjWSA8YS73x77HU",
+  authDomain: "chongoene-training.firebaseapp.com",
+  projectId: "chongoene-training",
+  storageBucket: "chongoene-training.firebasestorage.app",
+  messagingSenderId: "967322901657",
+  appId: "1:967322901657:web:db95285ae5f0422c1a2c08",
+  measurementId: "G-Q85ZMVPXWG"
 };
 
-// Inicializar Firebase
-const app = initializeApp(firebaseConfig);
+// Aplicação principal
+export const app = initializeApp(firebaseConfig);
 
-// Inicializar serviços
-const auth = getAuth(app);
-const db = getFirestore(app);
+// Segunda aplicação para criar utilizadores
+const secondaryApp = initializeApp(firebaseConfig, "Secondary");
 
-// Exportar tudo para os outros ficheiros
-export { auth, db };
+// Exportações
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const storage = getStorage(app);
 
-export {
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-};
+// Auth secundário
+export const secondaryAuth = getAuth(secondaryApp);
 
-export {
-    collection,
-    addDoc,
-    getDocs,
-    updateDoc,
-    deleteDoc,
-    doc,
-    getDoc,
-    setDoc
-};
+export default app;

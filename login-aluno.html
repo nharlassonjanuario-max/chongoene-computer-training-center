@@ -1,46 +1,81 @@
 <!DOCTYPE html>
 <html lang="pt">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login do Aluno</title>
-
-    <link rel="stylesheet" href="css/login.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Aluno | Chongoene Computer Training Center</title>
+  <link rel="stylesheet" href="css/login.css">
 </head>
+<body class="pagina-auth">
 
-<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="image/logotipo.png" alt="Logotipo">
+      <span>Chongoene Computer Training Center</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-btn">Início</a>
+      <a href="register.html" class="nav-btn verde">Criar Conta</a>
+    </div>
+  </header>
 
-    <div class="login-box">
+  <!-- ÁREA DE LOGIN -->
+  <main class="auth-container">
+    <div class="auth-box">
 
-        <img src="image/logotipo.png" alt="Logo">
+      <div class="auth-logo-top">
+        <img src="image/logotipo.png" alt="Logo CCTC">
+        <h2>Chongoene Computer<br>Training Center</h2>
+      </div>
 
-        <h2>Área do Aluno</h2>
+      <div class="badge-tipo">Área do Aluno</div>
 
-        <input
-            id="email"
-            type="email"
-            placeholder="Email">
+      <h1>Bem-vindo de volta!</h1>
+      <p class="auth-subtitle">Entre na sua conta para acompanhar inscrições, pagamentos e o seu progresso.</p>
 
-        <input
-            id="senha"
-            type="password"
-            placeholder="Senha">
+      <div class="auth-form">
 
-        <button onclick="loginAluno()">
-            Entrar
+        <div class="campo-grupo">
+          <label for="email">Email ou Telefone</label>
+          <input type="text" id="email" placeholder="exemplo@email.com" autocomplete="username">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="A sua senha" autocomplete="current-password">
+        </div>
+
+        <button class="btn-principal" onclick="fazerLogin()">
+          Entrar na Minha Conta
         </button>
 
-        <p>
-            Não possui conta?
-            <a href="register.html">
-                Criar Conta
-            </a>
+        <div id="mensagem" class="mensagem-auth"></div>
+
+        <div class="separador">ou</div>
+
+        <a href="register.html" class="btn-secundario">Criar nova conta</a>
+
+        <p class="auth-link">
+          <a href="index.html">← Voltar ao início</a>
         </p>
 
+        <p class="auth-link" style="margin-top: 8px;">
+          Problemas de acesso? Contacte-nos pelo
+          <a href="https://wa.me/258870569900" target="_blank">WhatsApp 870569900</a>
+        </p>
+
+      </div>
     </div>
+  </main>
 
-    <script type="module" src="js/login-aluno.js"></script>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Chongoene Computer Training Center</p>
+    <p>Reprografia Gigabyte · Paragem do Chibuto</p>
+    <p>© 2026 Todos os direitos reservados</p>
+  </footer>
 
+  <script type="module" src="js/login-aluno.js"></script>
 </body>
 </html>

@@ -1,392 +1,375 @@
 <!DOCTYPE html>
 <html lang="pt">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>
-        Chongoene Computer Training Center
-    </title>
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Chongoene Computer's Training Center</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
 </head>
+<body class="app-body">
 
-<body>
+<!-- ══════════════════════════════════════════
+     OVERLAY (fecha o menu ao clicar fora)
+══════════════════════════════════════════ -->
+<div class="sidebar-overlay" id="overlay"></div>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
+<!-- ══════════════════════════════════════════
+     SIDEBAR / MENU LATERAL
+══════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
 
-        <div class="logo">
+  <!-- topo da sidebar -->
+  <div class="sidebar-header">
+    <div class="sb-logo">
+      <img src="image/logotipo.png" alt="Logo">
+      <div>
+        <strong>Chongoene</strong>
+        <span>Computer's Training Center</span>
+      </div>
+    </div>
+    <button class="sb-close" id="closeSidebar" aria-label="Fechar menu">✕</button>
+  </div>
 
-            <img src="image/logotipo.png"
-                 alt="Logotipo">
+  <!-- navegação -->
+  <nav class="sb-nav">
 
-            <span>
-                Chongoene Computer Training Center
-            </span>
+    <div class="sb-section">MENU PRINCIPAL</div>
 
+    <a href="#inicio" class="sb-link active" data-section="inicio">
+      <span class="sb-icon"></span> Início
+    </a>
+    <a href="#cursos" class="sb-link" data-section="cursos">
+      <span class="sb-icon"></span> Nossos Cursos
+    </a>
+
+    <!-- item com submenu -->
+    <div class="sb-group">
+      <button class="sb-link sb-toggle" data-group="sobre">
+        <span class="sb-icon"></span> Sobre Nós
+        <span class="sb-arrow"></span>
+      </button>
+      <div class="sb-children" id="group-sobre">
+        <a href="#beneficios" class="sb-child" data-section="beneficios">Porque Escolher-nos</a>
+        <a href="#contactos"  class="sb-child" data-section="contactos">Localização</a>
+      </div>
+    </div>
+
+    <a href="#inscricao" class="sb-link" data-section="inscricao">
+      <span class="sb-icon"></span> Inscrição
+    </a>
+
+    <div class="sb-section" style="margin-top:14px">CONTA</div>
+
+    <a href="register.html" class="sb-link">
+      <span class="sb-icon"></span> Criar Conta
+    </a>
+    <a href="login-aluno.html" class="sb-link">
+      <span class="sb-icon"></span> Área do Aluno
+    </a>
+    <a href="login.html" class="sb-link">
+      <span class="sb-icon"></span> Administrador
+    </a>
+
+  </nav>
+
+  <!-- rodapé da sidebar -->
+  <div class="sb-footer">
+    <p>870 569 900</p>
+    <p>© 2026 CCTC</p>
+  </div>
+
+</aside>
+
+<!-- ══════════════════════════════════════════
+     TOPBAR FIXA
+══════════════════════════════════════════ -->
+<header class="topbar" id="topbar">
+  <button class="menu-btn" id="openSidebar" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="topbar-title">
+    <img src="image/logotipo.png" alt="Logo" class="topbar-logo">
+    <span>Chongoene Computer's</span>
+  </div>
+  <a href="#inscricao" class="topbar-cta">Inscrever</a>
+</header>
+
+<!-- ══════════════════════════════════════════
+     CONTEÚDO PRINCIPAL
+══════════════════════════════════════════ -->
+<main class="app-main" id="appMain">
+
+  <!-- ── HERO ────────────────────────────────── -->
+  <section class="app-hero" id="inicio">
+    <div class="hero-badge">Inscrições Abertas · Vagas Limitadas!</div>
+    <h1>Qualifique-se Hoje,<br><em>Lidere Amanhã!</em></h1>
+    <p>Aprenda Informática, Inglês, Excel e Programação Web com aulas práticas e certificação.</p>
+    <div class="hero-ctas">
+      <a href="#inscricao" class="hbtn-primary">Inscrever-se Agora</a>
+      <a href="#cursos"    class="hbtn-outline">Ver Cursos</a>
+    </div>
+
+    <!-- cartão de estatísticas -->
+    <div class="hero-stats-row">
+      <div class="hstat"><span>5</span><small>Cursos</small></div>
+      <div class="hstat"><span>3</span><small>Níveis Inglês</small></div>
+      <div class="hstat"><span></span><small>Certificado</small></div>
+      <div class="hstat"><span></span><small>Chongoene</small></div>
+    </div>
+  </section>
+
+  <!-- faixa de contacto rápido -->
+  <div class="contact-strip">
+    <span><strong>870 569 900</strong></span>
+    <span><strong>871 176 035</strong></span>
+  </div>
+
+  <!-- ── CURSOS ────────────────────────────────── -->
+  <section class="app-section" id="cursos">
+    <div class="section-label">NOSSOS CURSOS</div>
+    <h2>Escolha o Seu Curso</h2>
+    <p class="section-desc">Inscrições abertas · Vagas limitadas</p>
+
+    <div class="curso-list">
+
+      <div class="curso-item">
+        <div class="ci-left">
+          <div class="ci-num">1</div>
         </div>
-
-        <div class="nav-links">
-
-            <a href="register.html"
-               class="nav-btn">
-                Criar Conta
-            </a>
-
-            <a href="login-aluno.html"
-               class="nav-btn">
-                Área do Aluno
-            </a>
-
-            <a href="#inscricao"
-               class="nav-btn destaque">
-                Inscrever-se
-            </a>
-
+        <div class="ci-body">
+          <h3>Informática Básica</h3>
+          <div class="ci-tags">
+            <span class="ctag dur">1 mês e 2 semanas</span>
+            <span class="ctag open">Inscrições abertas</span>
+          </div>
+          <ul class="ci-items">
+            <li>Windows Explorer</li>
+            <li>Word, Excel, PowerPoint</li>
+            <li>Internet</li>
+          </ul>
         </div>
+        <div class="ci-price">1.500<small>MT</small></div>
+      </div>
 
-    </header>
-
-    <!-- HERO -->
-    <section class="hero">
-
-        <div class="overlay"></div>
-
-        <div class="hero-content">
-
-            <h1>
-                Transforme o Seu Futuro com a Tecnologia
-            </h1>
-
-            <p>
-
-                Aprenda Informática,
-                Inglês, Excel Profissional
-                e Programação Web.
-
-            </p>
-
-            <a href="#inscricao"
-               class="btn">
-                Começar Agora
-            </a>
-
+      <div class="curso-item">
+        <div class="ci-left"><div class="ci-num">2</div></div>
+        <div class="ci-body">
+          <h3>Informática Avançada</h3>
+          <div class="ci-tags">
+            <span class="ctag dur">3 meses</span>
+            <span class="ctag open">Inscrições abertas</span>
+          </div>
+          <ul class="ci-items">
+            <li>Office Completo</li>
+            <li>Access, Outlook, Teams</li>
+            <li>Publisher, OneNote</li>
+          </ul>
         </div>
+        <div class="ci-price">3.000<small>MT</small></div>
+      </div>
 
-    </section>
-
-    <!-- CURSOS -->
-    <section class="section">
-
-        <h2>
-            Nossos Cursos
-        </h2>
-
-        <div class="cards">
-
-            <div class="card">
-
-                <h3>
-                    Informática Básica
-                </h3>
-
-                <p>
-                    Duração:
-                    1 mês e 2 semanas
-                </p>
-
-                <p>
-                    Valor:
-                    1.500 MT
-                </p>
-
-                <p>
-                    Windows, Word,
-                    Excel, PowerPoint
-                    e Internet.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>
-                    Informática Avançada
-                </h3>
-
-                <p>
-                    Duração:
-                    3 meses
-                </p>
-
-                <p>
-                    Valor:
-                    3.000 MT
-                </p>
-
-                <p>
-                    Office Completo,
-                    Access, Outlook,
-                    Teams e Publisher.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>
-                    Excel Avançado
-                </h3>
-
-                <p>
-                    Duração:
-                    2 meses
-                </p>
-
-                <p>
-                    Valor:
-                    2.000 MT
-                </p>
-
-                <p>
-                    Dashboards,
-                    fórmulas e
-                    relatórios profissionais.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>
-                    Inglês
-                    (3 Níveis)
-                </h3>
-
-                <p>
-                    Duração:
-                    9 meses
-                </p>
-
-                <p>
-                    Valor:
-                    1.000 MT
-                </p>
-
-                <p>
-                    Conversação,
-                    gramática e escrita.
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <h3>
-                    Programação Web
-                </h3>
-
-                <p>
-                    Duração:
-                    3 meses
-                </p>
-
-                <p>
-                    Valor:
-                    3.000 MT
-                </p>
-
-                <p>
-                    HTML,
-                    CSS e JavaScript.
-                </p>
-
-            </div>
-
+      <div class="curso-item">
+        <div class="ci-left"><div class="ci-num">3</div></div>
+        <div class="ci-body">
+          <h3>Excel Avançado</h3>
+          <div class="ci-tags">
+            <span class="ctag dur">2 meses</span>
+            <span class="ctag open">Inscrições abertas</span>
+          </div>
+          <ul class="ci-items">
+            <li>Fórmulas e funções</li>
+            <li>Dashboards e gráficos</li>
+            <li>Análise de dados</li>
+          </ul>
         </div>
+        <div class="ci-price">2.000<small>MT</small></div>
+      </div>
 
-    </section>
-
-    <!-- BENEFÍCIOS -->
-    <section class="section dark">
-
-        <h2>
-            Porque Escolher-nos?
-        </h2>
-
-        <div class="cards">
-
-            <div class="card">
-                Aulas práticas
-            </div>
-
-            <div class="card">
-                Professores qualificados
-            </div>
-
-            <div class="card">
-                Certificado disponível
-            </div>
-
-            <div class="card">
-                Ambiente moderno
-            </div>
-
-            <div class="card">
-                Turmas reduzidas
-            </div>
-
+      <div class="curso-item">
+        <div class="ci-left"><div class="ci-num">4</div></div>
+        <div class="ci-body">
+          <h3>Inglês (3 Níveis)</h3>
+          <div class="ci-tags">
+            <span class="ctag dur">9 meses</span>
+            <span class="ctag open">Inscrições abertas</span>
+          </div>
+          <ul class="ci-items">
+            <li>Básico I e II</li>
+            <li>Intermédio</li>
+            <li>Conversação e gramática</li>
+          </ul>
         </div>
+        <div class="ci-price">1.000<small>MT</small></div>
+      </div>
 
-    </section>
-
-    <!-- INSCRIÇÃO -->
-    <section id="inscricao"
-             class="section">
-
-        <h2>
-            Inscreva-se Agora
-        </h2>
-
-        <div class="form-box">
-
-            <input
-                id="nome"
-                type="text"
-                placeholder="Nome Completo">
-
-            <input
-                id="telefone"
-                type="text"
-                placeholder="Telefone">
-
-            <select id="curso">
-
-                <option value="">
-                    Escolha um Curso
-                </option>
-
-                <option>
-                    Informática Básica
-                </option>
-
-                <option>
-                    Informática Avançada
-                </option>
-
-                <option>
-                    Excel Avançado e Profissional
-                </option>
-
-                <option>
-                    Inglês (3 Níveis)
-                </option>
-
-                <option>
-                    Programação Web
-                </option>
-
-            </select>
-
-            <select id="nivel">
-
-                <option value="">
-                    Nível (Apenas Inglês)
-                </option>
-
-                <option>
-                    Básico I
-                </option>
-
-                <option>
-                    Básico II
-                </option>
-
-                <option>
-                    Intermédio
-                </option>
-
-            </select>
-
-            <div class="pagamento-box">
-
-                <h3>
-                    Método de Pagamento
-                </h3>
-
-                <h2>
-                    E-Mola
-                </h2>
-
-                <p>
-                    870569900
-                </p>
-
-                <small>
-
-                    Após efectuar
-                    o pagamento,
-                    envie o comprovativo
-                    para o WhatsApp.
-
-                </small>
-
-            </div>
-
-            <button onclick="inscrever()">
-
-                Finalizar Inscrição
-
-            </button>
-
+      <div class="curso-item">
+        <div class="ci-left"><div class="ci-num">5</div></div>
+        <div class="ci-body">
+          <h3>Programação Web</h3>
+          <div class="ci-tags">
+            <span class="ctag dur">3 meses</span>
+            <span class="ctag open">Inscrições abertas</span>
+          </div>
+          <ul class="ci-items">
+            <li>HTML5 e CSS3</li>
+            <li>JavaScript</li>
+            <li>Websites modernos</li>
+          </ul>
         </div>
+        <div class="ci-price">3.000<small>MT</small></div>
+      </div>
 
-        <div id="resposta"></div>
+    </div>
 
-    </section>
+    <p class="cert-note">Certificado opcional disponível por +500 MT em qualquer curso.</p>
+  </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
+  <!-- ── BENEFÍCIOS ────────────────────────────── -->
+  <section class="app-section dark-section" id="beneficios">
+    <div class="section-label light">PORQUE ESCOLHER-NOS</div>
+    <h2 style="color:#F5C518">Os Nossos Diferenciais</h2>
 
-        <p>
+    <div class="ben-list">
+      <div class="ben-item"><span></span><div><strong>Aulas Práticas</strong><p>Aprenda fazendo, com exercícios reais</p></div></div>
+      <div class="ben-item"><span></span><div><strong>Turmas Reduzidas</strong><p>Mais atenção individual para cada aluno</p></div></div>
+      <div class="ben-item"><span></span><div><strong>Professores Qualificados</strong><p>Docentes com experiência profissional</p></div></div>
+      <div class="ben-item"><span></span><div><strong>Certificado (+500 MT)</strong><p>Certificação opcional em todos os cursos</p></div></div>
+      <div class="ben-item"><span></span><div><strong>Ambiente Moderno</strong><p>Sala equipada com computadores</p></div></div>
+    </div>
+  </section>
 
-            Chongoene Computer Training Center
+  <!-- ── INSCRIÇÃO ─────────────────────────────── -->
+  <section class="app-section" id="inscricao">
+    <div class="section-label">INSCRIÇÃO</div>
+    <h2>Faça Já a Sua Inscrição!</h2>
+    <p class="section-desc">Preencha abaixo e finalize pelo WhatsApp.</p>
 
-        </p>
+    <div class="form-card">
 
-        <p>
+      <div class="fg">
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" placeholder="O seu nome completo">
+      </div>
+      <div class="fg">
+        <label for="telefone">Telefone / WhatsApp</label>
+        <input type="text" id="telefone" placeholder="8X XXX XXXX">
+      </div>
+      <div class="fg">
+        <label for="curso">Curso</label>
+        <select id="curso">
+          <option value="">Escolha um curso</option>
+          <option>Informática Básica</option>
+          <option>Informática Avançada</option>
+          <option>Excel Avançado e Profissional</option>
+          <option>Inglês (3 Níveis)</option>
+          <option>Programação Web</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="nivel">Nível (só Inglês)</label>
+        <select id="nivel">
+          <option value="">Selecione o nível</option>
+          <option>Básico I</option>
+          <option>Básico II</option>
+          <option>Intermédio</option>
+        </select>
+      </div>
 
-            Reprografia Gigabyte,
-            ao pé da Paragem do Chibuto
+      <div class="pbox">
+        <p class="p-label">Método de Pagamento</p>
+        <p class="p-service">E-Mola</p>
+        <p class="p-number">870 569 900</p>
+        <small>Após o pagamento, envie o comprovativo para o WhatsApp.</small>
+      </div>
 
-        </p>
+      <button class="btn-submit" onclick="inscrever()">Finalizar Inscrição</button>
+    </div>
 
-        <p>
+    <div id="resposta"></div>
+  </section>
 
-            WhatsApp:
-            870569900
+  <!-- ── CONTACTOS / LOCALIZAÇÃO ───────────────── -->
+  <section class="app-section dark-section" id="contactos">
+    <div class="section-label light">CONTACTOS</div>
+    <h2 style="color:#fff">Fale Connosco</h2>
 
-        </p>
+    <div class="contact-cards">
+      <a href="https://wa.me/258870569900" class="ccard whatsapp">
+        <span></span>
+        <div>
+          <strong>WhatsApp</strong>
+          <p>870 569 900</p>
+        </div>
+      </a>
+      <a href="tel:258871176035" class="ccard phone">
+        <span></span>
+        <div>
+          <strong>Chamadas</strong>
+          <p>871 176 035</p>
+        </div>
+      </a>
+    </div>
 
-        <p>
+    <div class="loc-box">
+      <span></span>
+      <div>
+        <strong>Localização</strong>
+        <p>Reprografia Gigabyte, ao pé da Paragem do Chibuto, Chongoene — Gaza, Moçambique</p>
+      </div>
+    </div>
+  </section>
 
-            © 2026 Todos os direitos reservados
+  <!-- ── FOOTER ─────────────────────────────────── -->
+  <footer class="app-footer">
+    <img src="image/logotipo.png" alt="Logo" class="footer-logo-img">
+    <strong>Chongoene Computer's Training Center</strong>
+    <p>© 2026 · Todos os direitos reservados</p>
+  </footer>
 
-        </p>
+</main>
 
-    </footer>
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<script>
+const sidebar  = document.getElementById('sidebar');
+const overlay  = document.getElementById('overlay');
+const openBtn  = document.getElementById('openSidebar');
+const closeBtn = document.getElementById('closeSidebar');
 
-    <script type="module"
-            src="js/main.js">
-    </script>
+function openSidebar()  { sidebar.classList.add('open'); overlay.classList.add('show'); document.body.style.overflow='hidden'; }
+function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); document.body.style.overflow=''; }
 
+openBtn.addEventListener('click', openSidebar);
+closeBtn.addEventListener('click', closeSidebar);
+overlay.addEventListener('click', closeSidebar);
+
+// fecha ao clicar num link interno
+document.querySelectorAll('.sb-link[data-section], .sb-child[data-section]').forEach(a => {
+  a.addEventListener('click', () => setTimeout(closeSidebar, 120));
+});
+
+// submenus
+document.querySelectorAll('.sb-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const groupId = btn.dataset.group;
+    const children = document.getElementById('group-' + groupId);
+    const isOpen = children.classList.toggle('open');
+    btn.querySelector('.sb-arrow').style.transform = isOpen ? 'rotate(90deg)' : '';
+  });
+});
+
+// link activo ao scroll
+const sections = document.querySelectorAll('[id]');
+const sbLinks  = document.querySelectorAll('.sb-link[data-section]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+  sbLinks.forEach(l => l.classList.toggle('active', l.dataset.section === current));
+}, { passive: true });
+</script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/inscricao.js"></script>
 </body>
-
 </html>

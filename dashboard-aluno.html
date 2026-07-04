@@ -1,96 +1,484 @@
 <!DOCTYPE html>
 <html lang="pt">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Área do Aluno</title>
-
-    <link rel="stylesheet" href="css/admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Área | Chongoene Computer Training Center</title>
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
-
 <body>
 
-<div class="container">
+  <!-- TOPBAR MOBILE -->
+  <header class="topbar">
+    <button class="btn-menu" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-logo">
+      <img src="image/logotipo.png" alt="Logo">
+      <span>Área do Aluno</span>
+    </div>
+    <div class="topbar-notif">
+      <button class="btn-notif" onclick="irPara('notificacoes')"></button>
+      <span class="notif-badge" id="badge-notif">2</span>
+    </div>
+  </header>
 
-    <div class="main">
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay" onclick="fecharSidebar()"></div>
 
-        <div class="header">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="image/logotipo.png" alt="Logo">
+      <span>Chongoene Computer<br>Training Center</span>
+    </div>
 
-            <h1>Área do Aluno</h1>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="avatar-inicial">A</div>
+      <div class="user-nome" id="sidebar-nome">Carregando...</div>
+      <div class="user-tipo">Aluno</div>
+    </div>
 
-            <button onclick="logout()" class="btn-logout">
-                Sair
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+
+      <a class="nav-item ativo" onclick="irPara('inicio')">
+        <span class="icone"></span> Início
+      </a>
+      <a class="nav-item" onclick="irPara('inscricao')">
+        <span class="icone"></span> Minha Inscrição
+      </a>
+      <a class="nav-item" onclick="irPara('pagamentos')">
+        <span class="icone"></span> Pagamentos
+      </a>
+      <a class="nav-item" onclick="irPara('horario')">
+        <span class="icone"></span> Horário
+      </a>
+
+      <div class="nav-section-label">Conta</div>
+
+      <a class="nav-item" onclick="irPara('perfil')">
+        <span class="icone"></span> Meu Perfil
+      </a>
+      <a class="nav-item" onclick="irPara('notificacoes')">
+        <span class="icone"></span> Notificações
+        <span id="nav-badge" style="margin-left:auto;background:var(--verde);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;">2</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-sair" onclick="sair()">
+        <span></span> Sair da Conta
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main class="conteudo">
+
+    <!-- ======== INÍCIO ======== -->
+    <section class="pagina ativa" id="pg-inicio">
+      <div class="page-header">
+        <h1 id="bem-vindo">Bem-vindo!</h1>
+        <p>Acompanhe o seu progresso e informações do curso.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card verde">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="stat-curso">—</div>
+          <div class="stat-label">Curso Actual</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="stat-progresso">0%</div>
+          <div class="stat-label">Progresso</div>
+        </div>
+        <div class="stat-card amarelo">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="stat-pendente">—</div>
+          <div class="stat-label">Pagamento Pendente</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icone"></div>
+          <div class="stat-valor" id="stat-aulas">—</div>
+          <div class="stat-label">Dias Restantes</div>
+        </div>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header">
+          <h2>Progresso do Curso</h2>
+        </div>
+        <div class="secao-corpo">
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:#6b7280;margin-bottom:6px;">
+            <span id="label-curso-prog">Curso</span>
+            <span id="label-pct">0%</span>
+          </div>
+          <div class="progresso-barra">
+            <div class="progresso-fill" id="barra-prog" style="width: 0%"></div>
+          </div>
+          <p style="font-size:12px;color:#9ca3af;margin-top:8px;">Baseado nos pagamentos efectuados e duração total do curso.</p>
+        </div>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header">
+          <h2>Acções Rápidas</h2>
+        </div>
+        <div class="secao-corpo" style="display:flex;flex-wrap:wrap;gap:12px;">
+          <button class="btn-salvar" onclick="irPara('pagamentos')">Ver Pagamentos</button>
+          <button class="btn-salvar" style="background:var(--azul);" onclick="irPara('horario')">Ver Horário</button>
+          <a href="https://wa.me/258870569900" target="_blank" class="btn-salvar" style="background:#25D366;text-decoration:none;"> WhatsApp Suporte</a>
+        </div>
+      </div>
+    </section>
+
+   <!-- ======== INSCRIÇÃO ======== -->
+<section class="pagina" id="pg-inscricao">
+
+    <div class="page-header">
+        <h1>Minha Inscrição</h1>
+        <p>Acompanhe a situação da sua inscrição.</p>
+    </div>
+
+    <!-- DADOS DA INSCRIÇÃO -->
+    <div class="secao">
+
+        <div class="secao-header">
+            <h2>Estado da Inscrição</h2>
+        </div>
+
+        <div class="secao-corpo">
+
+            <div id="dados-inscricao">
+
+                <div class="estado-vazio">
+
+                    <div class="icone-vazio"></div>
+
+                    <h3>Sem inscrição activa</h3>
+
+                    <p>
+                        Ainda não existe nenhuma inscrição para esta conta.
+                    </p>
+
+                    <button class="btn-salvar"
+                    onclick="abrirModalInscricao()">
+                    Fazer Inscrição
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- ======== PAGAMENTOS ======== -->
+    <section class="pagina" id="pg-pagamentos">
+      <div class="page-header">
+        <h1>Pagamentos</h1>
+        <p>Histórico e situação dos seus pagamentos.</p>
+      </div>
+      <div class="secao">
+        <div class="secao-header"><h2>Histórico de Pagamentos</h2></div>
+        <div class="secao-corpo">
+          <div class="tabela-wrap">
+            <table id="tabela-pagamentos">
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th>Valor</th>
+                  <th>Data</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-pagamentos">
+                <tr>
+                  <td colspan="4" style="text-align:center;color:#9ca3af;padding:32px;">
+                    Nenhum pagamento registado.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="secao">
+        <div class="secao-header"><h2>Como Pagar — E-Mola</h2></div>
+        <div class="secao-corpo">
+          <p style="font-size:14px;line-height:1.8;color:#374151;">
+            <strong>1.</strong> Abra o E-Mola no seu telemóvel<br>
+            <strong>2.</strong> Envie para o número: <strong style="color:var(--verde);font-size:16px;">870 569 900</strong><br>
+            <strong>3.</strong> Valor mensal: <strong>800 MT</strong><br>
+            <strong>4.</strong> Referência: <em>o seu nome completo</em><br>
+            <strong>5.</strong> Guarde o comprovativo e envie pelo WhatsApp
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== HORÁRIO ======== -->
+    <section class="pagina" id="pg-horario">
+      <div class="page-header">
+        <h1>Horário</h1>
+        <p>Os seus dias e horários de aulas.</p>
+      </div>
+      <div class="secao">
+        <div class="secao-header"><h2>Grade Horária</h2></div>
+        <div class="secao-corpo">
+          <div class="tabela-wrap">
+            <table>
+              <thead>
+                <tr><th>Dia</th><th>Horário</th><th>Turma</th><th>Sala</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Segunda-feira</td><td>07:30 – 09:30</td><td>Manhã A</td><td>Sala 1</td></tr>
+                <tr><td>Terça-feira</td><td>07:30 – 09:30</td><td>Manhã A</td><td>Sala 1</td></tr>
+                <tr><td>Quarta-feira</td><td>14:00 – 16:00</td><td>Tarde B</td><td>Sala 2</td></tr>
+                <tr><td>Quinta-feira</td><td>14:00 – 16:00</td><td>Tarde B</td><td>Sala 2</td></tr>
+                <tr><td>Sexta-feira</td><td>17:00 – 19:00</td><td>Noite C</td><td>Sala 1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12px;color:#9ca3af;margin-top:12px;">* Horário sujeito a alterações. Confirme sempre com a administração.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== PERFIL ======== -->
+    <section class="pagina" id="pg-perfil">
+      <div class="page-header">
+        <h1>Meu Perfil</h1>
+        <p>Actualize os seus dados pessoais.</p>
+      </div>
+      <div class="secao">
+        <div class="secao-header"><h2>Dados Pessoais</h2></div>
+        <div class="secao-corpo">
+          <div class="form-grid">
+            <div class="form-grupo">
+              <label>Nome completo</label>
+              <input type="text" id="p-nome" placeholder="Seu nome completo">
+            </div>
+            <div class="form-grupo">
+              <label>Email</label>
+              <input type="email" id="p-email" placeholder="email@exemplo.com">
+            </div>
+            <div class="form-grupo">
+              <label>Telefone / WhatsApp</label>
+              <input type="text" id="p-telefone" placeholder="8X XXX XXXX">
+            </div>
+            <div class="form-grupo">
+              <label>Data de Nascimento</label>
+              <input type="date" id="p-nascimento">
+            </div>
+            <div class="form-grupo full">
+              <label>Morada</label>
+              <input type="text" id="p-morada" placeholder="Localidade, Distrito">
+            </div>
+          </div>
+          <button class="btn-salvar" onclick="salvarPerfil()">Guardar Alterações</button>
+          <div id="msg-perfil" style="margin-top:12px;font-size:13px;color:var(--verde);display:none;"></div>
+        </div>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header"><h2>Alterar Senha</h2></div>
+        <div class="secao-corpo">
+          <div class="form-grid">
+            <div class="form-grupo">
+              <label>Senha actual</label>
+              <input type="password" id="senha-atual" placeholder="Senha actual">
+            </div>
+            <div class="form-grupo">
+              <label>Nova senha</label>
+              <input type="password" id="senha-nova" placeholder="Nova senha">
+            </div>
+          </div>
+          <button class="btn-salvar" style="background:var(--azul);" onclick="alterarSenha()">🔒 Alterar Senha</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== NOTIFICAÇÕES ======== -->
+    <section class="pagina" id="pg-notificacoes">
+      <div class="page-header">
+        <h1>Notificações</h1>
+        <p>Mensagens e avisos da administração.</p>
+      </div>
+      <div class="secao">
+        <div class="secao-corpo" id="lista-notificacoes">
+          <!-- populado pelo JS -->
+          <div style="padding:16px;background:#f0fdf4;border-radius:8px;border-left:4px solid var(--verde);margin-bottom:12px;">
+            <div style="font-size:12px;color:var(--cinza);margin-bottom:4px;">Hoje · Administração</div>
+            <p style="font-size:14px;font-weight:600;color:#1f2937;">Bem-vindo ao Chongoene Computer Training Center! 🎉</p>
+            <p style="font-size:13px;color:var(--cinza);margin-top:4px;">A sua conta foi criada com sucesso. Fique atento a mensagens sobre o seu curso.</p>
+          </div>
+          <div style="padding:16px;background:#fffbeb;border-radius:8px;border-left:4px solid var(--amarelo);margin-bottom:12px;">
+            <div style="font-size:12px;color:var(--cinza);margin-bottom:4px;">Esta semana · Pagamentos</div>
+            <p style="font-size:14px;font-weight:600;color:#1f2937;">Lembrete de Pagamento </p>
+            <p style="font-size:13px;color:var(--cinza);margin-top:4px;">O pagamento do mês está pendente. Valor: 800 MT via E-Mola para 870 569 900.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/dashboard-aluno.js"></script>
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('aberta');
+      document.getElementById('overlay').classList.toggle('ativo');
+    }
+    function fecharSidebar() {
+      document.getElementById('sidebar').classList.remove('aberta');
+      document.getElementById('overlay').classList.remove('ativo');
+    }
+    function irPara(pagina) {
+      document.querySelectorAll('.pagina').forEach(p => p.classList.remove('ativa'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('ativo'));
+      document.getElementById('pg-' + pagina)?.classList.add('ativa');
+      event?.currentTarget?.classList?.add('ativo');
+      fecharSidebar();
+      window.scrollTo(0, 0);
+    }
+    function sair() {
+      if (confirm('Tem certeza que quer sair?')) {
+        import('./js/auth.js').then(m => m.logout?.());
+        window.location.href = 'login-aluno.html';
+      }
+    }
+    function salvarPerfil() {
+      const msg = document.getElementById('msg-perfil');
+      msg.style.display = 'block';
+      msg.textContent = ' Perfil actualizado com sucesso!';
+      setTimeout(() => msg.style.display = 'none', 3000);
+    }
+    function alterarSenha() {
+      alert('Funcionalidade disponível em breve.');
+    }
+
+function abrirModalInscricao(){
+
+    document.getElementById("modal-inscricao").style.display="flex";
+
+}
+
+function fecharModalInscricao(){
+
+    document.getElementById("modal-inscricao").style.display="none";
+
+}
+  </script>
+
+<!-- ==========================
+MODAL NOVA INSCRIÇÃO
+========================== -->
+
+<div id="modal-inscricao" class="modal">
+
+    <div class="modal-box">
+
+        <h2>Nova Inscrição</h2>
+        <p>Preencha os dados abaixo.</p>
+
+        <div class="form-grid">
+
+            <div class="form-grupo">
+                <label>Nome</label>
+                <input type="text" id="i-nome">
+            </div>
+
+            <div class="form-grupo">
+                <label>Email</label>
+                <input type="email" id="i-email">
+            </div>
+
+            <div class="form-grupo">
+                <label>Telefone</label>
+                <input type="tel" id="i-telefone">
+            </div>
+
+            <div class="form-grupo">
+
+                <label>Curso</label>
+
+                <select id="i-curso">
+
+                    <option>Informática Básica</option>
+                    <option>Informática Avançada</option>
+                    <option>Programação Web</option>
+                    <option>Excel Avançado</option>
+                    <option>Inglês Básico</option>
+                    <option>Inglês Intermédio</option>
+                    <option>Inglês Avançado</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-grupo">
+
+                <label>Nível</label>
+
+                <select id="i-nivel">
+
+                    <option>Iniciante</option>
+                    <option>Intermédio</option>
+                    <option>Avançado</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-grupo">
+
+                <label>Turno</label>
+
+                <select id="i-turno">
+
+                    <option>Manhã</option>
+                    <option>Tarde</option>
+                    <option>Noite</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-grupo full">
+
+                <label>Comprovativo de Pagamento</label>
+
+                <input type="file" id="i-comprovativo">
+
+            </div>
+
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;">
+
+            <button class="btn-salvar"
+                    style="background:#9ca3af"
+                    onclick="fecharModalInscricao()">
+
+                Cancelar
+
             </button>
 
-        </div>
+            <button class="btn-salvar"
+                    onclick="enviarInscricao()">
 
-        <div class="cards">
+                Enviar Inscrição
 
-            <div class="card blue">
-                <h3>Nome</h3>
-                <span id="nomeAluno">---</span>
-            </div>
-
-            <div class="card green">
-                <h3>Email</h3>
-                <span id="emailAluno">---</span>
-            </div>
-
-        </div>
-
-        <div class="table-container">
-
-            <h2 style="padding:20px;">
-                Minhas Inscrições
-            </h2>
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Curso</th>
-                        <th>Nível</th>
-                        <th>Pagamento</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody id="listaInscricoes">
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <div class="card orange" style="margin-top:20px;">
-
-            <h3>Pagamento</h3>
-
-            <p>
-                E-Mola: <strong>870569900</strong>
-            </p>
-
-            <p>
-                Envie o comprovativo para o WhatsApp.
-            </p>
-
-            <a
-                href="https://wa.me/258870569900"
-                target="_blank"
-                class="btn-confirmar"
-            >
-                WhatsApp
-            </a>
+            </button>
 
         </div>
 
     </div>
 
 </div>
-
-<script type="module" src="js/dashboard-aluno.js"></script>
-
 </body>
 </html>
